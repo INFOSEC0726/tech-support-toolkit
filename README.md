@@ -12,7 +12,7 @@ A simple task such as compressing an image or splitting a file often sends users
 
 ## What works today
 
-The source registers **115 tools**. **100 have passing processor evidence**. The [categorized catalog](docs/TOOLS.md#tools-with-passing-processor-evidence) lists every one, and the [150-item verification matrix](TOOL_VERIFICATION_REPORT.md) identifies the 15 implemented routes needing further verification and 35 missing routes. Processor evidence includes JVM assertions and earlier Android output checks. Device coverage varies by tool.
+The source registers **115 tools**. **100 have passing processor evidence**. The [categorized catalog](docs/TOOLS.md#tools-with-passing-processor-evidence) lists every one, and the [150-item verification matrix](TOOL_VERIFICATION_REPORT.md) identifies the 15 implemented routes needing further verification and 35 missing routes. Processor evidence includes JVM assertions and earlier Android output checks. Device coverage varies by tool. The supplied logo contains a 150+ graphic; the inventory above reports the actual source and verification counts.
 
 - PDF merge, split, page editing, metadata editing and password protection.
 - Image transforms, ZIP/GZIP creation, file comparison, authenticated encryption and checksum-verified split/join.
@@ -37,7 +37,7 @@ cd tech-support-toolkit
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-On Windows use `.\gradlew.bat`. Cloning requires repository access while visibility is private. The debug APK is for local testing. [Build guide](BUILD_INSTRUCTIONS.md) · [Test report](docs/TEST_REPORT.md)
+On Windows use `.\gradlew.bat`. Download the [runnable debug-signed challenge preview](https://github.com/INFOSEC0726/tech-support-toolkit/releases/tag/codex-preview-v1.0.2) for a test device or emulator. A differently signed installation of the same package needs a separate test device or profile. [Build guide](BUILD_INSTRUCTIONS.md) · [Test report](docs/TEST_REPORT.md)
 
 ## App screenshots
 

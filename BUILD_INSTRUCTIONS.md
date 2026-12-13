@@ -11,3 +11,6 @@ adb shell am start -n com.techsupport.toolkit/.MainActivity
 ```
 
 Use `--offline` when the required dependencies are already cached. The debug APK is signed with the local Android debug key. Release outputs require your own signing configuration before distribution.
+## Challenge preview download
+
+Download the [1.0.2 debug-signed APK](https://github.com/INFOSEC0726/tech-support-toolkit/releases/tag/codex-preview-v1.0.2) on an API 26 or newer test device. To install over ADB, use `adb install -r tech-support-toolkit-1.0.2-debug.apk`. Use a device or emulator without a differently signed copy of the package. The release page provides its SHA-256. The APK is a GitHub challenge preview and is separate from the Play distribution.

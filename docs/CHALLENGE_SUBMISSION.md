@@ -28,7 +28,7 @@ Kotlin, Jetpack Compose, Material 3, Android document and media APIs, CameraX, Z
 
 [https://github.com/INFOSEC0726/tech-support-toolkit](https://github.com/INFOSEC0726/tech-support-toolkit)
 
-The repository is private pending owner approval. A reviewer needs authorized access before opening the link. No contest entry or Play release is submitted by this document.
+The repository is public with owner approval. The [runnable debug-signed APK preview](https://github.com/INFOSEC0726/tech-support-toolkit/releases/tag/codex-preview-v1.0.2) has installation instructions and a checksum. The contest entry and Play publication remain separate.
 
 ## 80-second demo script
 

@@ -64,6 +64,17 @@ internal fun decodeSymbol(qrOnly:Boolean, source:LuminanceSource): Result? {
     finally { reader.reset() }
 }
 
+internal fun decodeSelectedCodeImage(qrOnly: Boolean, open: () -> java.io.InputStream): Result? {
+    val bitmap = readStudioImage(open)
+    return try {
+        val pixels = IntArray(bitmap.width * bitmap.height)
+        bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+        decodeSymbol(qrOnly, RGBLuminanceSource(bitmap.width, bitmap.height, pixels))
+    } finally {
+        bitmap.recycle()
+    }
+}
+
 @Composable internal fun CodeScanner(
     page:Modifier,tool:Tool,hindi:Boolean,saved:Boolean,back:()->Unit,toggle:()->Unit,record:()->Unit
 ) {
@@ -83,7 +94,9 @@ internal fun decodeSymbol(qrOnly:Boolean, source:LuminanceSource): Result? {
         live=false
         torch=false
         message=null
-        view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        val feedback = if (android.os.Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM
+        else HapticFeedbackConstants.VIRTUAL_KEY
+        view.performHapticFeedback(feedback)
         record()
     }
     val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -99,12 +112,7 @@ internal fun decodeSymbol(qrOnly:Boolean, source:LuminanceSource): Result? {
             message=null
             try {
                 val decoded=withContext(Dispatchers.IO) {
-                    val bitmap=readStudioImage { checkNotNull(context.contentResolver.openInputStream(uri)) }
-                    try {
-                        val data=IntArray(bitmap.width*bitmap.height)
-                        bitmap.getPixels(data,0,bitmap.width,0,0,bitmap.width,bitmap.height)
-                        decodeSymbol(qr,RGBLuminanceSource(bitmap.width,bitmap.height,data))
-                    } finally { bitmap.recycle() }
+                    decodeSelectedCodeImage(qr) { checkNotNull(context.contentResolver.openInputStream(uri)) }
                 }
                 if(decoded!=null) found(decoded)
                 else message=tr("No supported code was found in the image.","छवि में कोई समर्थित कोड नहीं मिला।")

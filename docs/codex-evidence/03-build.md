@@ -1,0 +1,3 @@
+# Build
+
+The imported checkout contains genuine Kotlin source, Gradle wrapper and resources. Earlier visible work added the registry, PDF and file engines, camera decoding and Compose screens. Earlier Git commits were unavailable because this workspace had no Git history at intake. [Recorded commits](https://github.com/INFOSEC0726/tech-support-toolkit/commits/main/) document the actual import and subsequent submission changes.

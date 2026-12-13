@@ -1,0 +1,3 @@
+# Understand
+
+Prompt excerpt: “Inspect the entire existing codebase.” The owner identified an Android utility project and required preservation of the application ID, version and signing. The inspected checkout had no Git history at intake. The source inventory distinguishes 115 routes from 100 passing processor rows. See [project audit](../../PROJECT_AUDIT.md) and [matrix](../../TOOL_VERIFICATION_REPORT.md).

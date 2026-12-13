@@ -22,7 +22,10 @@ jobs:
           distribution: temurin
           java-version: '25'
       - name: Install Android SDK 36 tooling
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+          log-accepted-android-sdk-licenses: false
       - name: Run JVM tests, Android lint and debug build
         run: ./gradlew --no-daemon --console=plain --continue :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
       - name: Upload debug APK

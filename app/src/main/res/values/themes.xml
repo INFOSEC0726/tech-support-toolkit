@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Toolkit" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#08152B</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <color name="brand_background">#08152B</color>
+</resources>

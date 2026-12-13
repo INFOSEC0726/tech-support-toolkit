@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Toolkit" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#08152B</item>
+        <item name="android:windowSplashScreenBackground">#08152B</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/brand_mark</item>
+    </style>
+</resources>
